@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>친절한신경외과의원 · 건강 안내 자료</title>
+<meta name="description" content="친절한신경외과의원 환자 안내 자료를 필요한 것만 골라 저장하세요.">
+<meta name="theme-color" content="#3f63b8">
+<style>
+  :root{--blue:#3f63b8;--blue-d:#2c4a94;--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--sub:#667085;--line:#e3e7f0}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);word-break:keep-all}
+  header{background:var(--blue);color:#fff;padding:28px 20px 22px;padding-top:calc(28px + env(safe-area-inset-top))}
+  header small{opacity:.85;font-size:14px}
+  header h1{margin:6px 0 8px;font-size:23px;line-height:1.3}
+  header p{margin:0;font-size:14.5px;opacity:.92;line-height:1.5}
+  .tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600}
+  .tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  main{max-width:960px;margin:0 auto;padding:16px 14px 40px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+  .card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(16,24,40,.08);display:flex;flex-direction:column}
+  .card[hidden]{display:none}
+  .thumb{display:block;aspect-ratio:9/16;background:#e9edf5;border:0;padding:0;width:100%;cursor:zoom-in}
+  .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .info{padding:10px 10px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .tag{font-size:12px;color:var(--blue);font-weight:700}
+  .name{font-size:15px;font-weight:700;line-height:1.35;flex:1}
+  .dl{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--blue);color:#fff;text-decoration:none;border-radius:10px;padding:11px 8px;font-size:15px;font-weight:700}
+  .dl:active{background:var(--blue-d)}
+  .tip{margin:22px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;color:var(--sub);line-height:1.6}
+  .tip b{color:var(--ink)}
+  footer{text-align:center;font-size:13px;color:var(--sub);padding:0 16px 32px;line-height:1.6}
+  footer a{color:var(--blue);font-weight:700;text-decoration:none}
+  /* 크게 보기 */
+  .viewer{position:fixed;inset:0;background:rgba(10,14,24,.94);z-index:20;display:none;flex-direction:column}
+  .viewer.on{display:flex}
+  .vbar{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top));color:#fff;gap:10px}
+  .vbar span{font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vbar button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:999px;font-size:15px;padding:8px 14px;font-weight:700;flex:0 0 auto}
+  .vbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;text-align:center}
+  .vbody img{width:100%;max-width:720px;height:auto}
+  .vfoot{padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+  .vfoot .dl{font-size:16px;padding:14px}
+</style>
+</head>
+<body>
+<header>
+  <small>친절한신경외과의원</small>
+  <h1>건강 안내 자료실</h1>
+  <p>필요한 자료만 골라 휴대폰에 저장하세요.<br>사진을 누르면 크게 볼 수 있어요.</p>
+</header>
+
+<nav class="tabs" id="tabs"></nav>
+
+<main>
+  <div class="grid" id="grid"></div>
+
+  <div class="tip">
+    <b>📱 저장이 안 되나요?</b><br>
+    · <b>아이폰</b>: 사진을 눌러 크게 연 뒤, 사진을 <b>길게 누르고 ‘사진 앱에 저장’</b>을 선택하세요. (‘저장’ 버튼은 ‘파일’ 앱의 다운로드 폴더에 저장됩니다)<br>
+    · <b>갤럭시</b>: ‘저장’ 버튼을 누르면 갤러리의 <b>Download</b> 앨범에 저장됩니다.<br>
+    · 카카오톡에서 열었다면 오른쪽 위 메뉴의 <b>‘다른 브라우저로 열기’</b>를 이용하면 더 잘 저장돼요.
+  </div>
+</main>
+
+<footer>
+  친절한신경외과의원 · 전북 남원시 용성로 221-22<br>
+  자료에 대한 문의는 내원 시 원무과로 말씀해 주세요.
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true">
+  <div class="vbar"><span id="vtitle"></span><button id="vclose" type="button">닫기 ✕</button></div>
+  <div class="vbody"><img id="vimg" alt=""></div>
+  <div class="vfoot"><a class="dl" id="vdl" href="#" download>⬇ 이 자료 저장하기</a></div>
+</div>
+
+<script>
+// ▼ 자료 목록 — 파일을 추가/변경할 때 여기만 고치면 됩니다.
+const ITEMS = [
+  {f:"01", cat:"병원 안내", name:"오시는 길 (위치·버스)"},
+  {f:"02", cat:"허리",     name:"허리 튼튼 운동 (오래 아플 때)"},
+  {f:"03", cat:"허리",     name:"백년 허리 좋은 운동 10 · 나쁜 운동"},
+  {f:"04", cat:"허리",     name:"허리 튼튼 운동 (갑자기 아플 때) · 허리 디스크"},
+  {f:"05", cat:"허리",     name:"허리의 노화 과정 · 추간판의 노화"},
+  {f:"06", cat:"허리",     name:"허리에 가해지는 압력 · 바른 습관"},
+  {f:"07", cat:"척추 질환", name:"척추관 협착증"},
+  {f:"08", cat:"척추 질환", name:"후종인대 골화증"},
+  {f:"09", cat:"중풍",     name:"중풍(뇌졸중) 예방 및 치료 ①"},
+  {f:"10", cat:"중풍",     name:"중풍(뇌졸중) 예방 및 치료 ②"},
+  {f:"11", cat:"병원 안내", name:"도수치료 관리급여 안내"}
+];
+
+const grid = document.getElementById('grid'), tabs = document.getElementById('tabs');
+const saveName = it => `친절한신경외과_${it.f}_${it.name.replace(/[\\/:*?"<>|()·①②]/g,'').replace(/\s+/g,'_')}.jpg`;
+
+ITEMS.forEach(it => {
+  const el = document.createElement('article');
+  el.className = 'card'; el.dataset.cat = it.cat;
+  el.innerHTML = `
+    <button class="thumb" type="button" aria-label="${it.name} 크게 보기">
+      <img src="thumbs/${it.f}.jpg" alt="${it.name}" loading="lazy">
+    </button>
+    <div class="info">
+      <div class="tag">${it.cat}</div>
+      <div class="name">${it.name}</div>
+      <a class="dl" href="files/${it.f}.jpg" download="${saveName(it)}">⬇ 저장</a>
+    </div>`;
+  el.querySelector('.thumb').onclick = () => openViewer(it);
+  grid.appendChild(el);
+});
+
+const cats = ["전체", ...new Set(ITEMS.map(i => i.cat))];
+cats.forEach((c, idx) => {
+  const b = document.createElement('button');
+  b.className = 'tab' + (idx === 0 ? ' on' : ''); b.type = 'button'; b.textContent = c;
+  b.onclick = () => {
+    tabs.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t === b));
+    grid.querySelectorAll('.card').forEach(card => card.hidden = !(c === "전체" || card.dataset.cat === c));
+  };
+  tabs.appendChild(b);
+});
+
+const viewer = document.getElementById('viewer'), vimg = document.getElementById('vimg');
+function openViewer(it){
+  document.getElementById('vtitle').textContent = it.name;
+  vimg.src = `files/${it.f}.jpg`; vimg.alt = it.name;
+  const a = document.getElementById('vdl'); a.href = `files/${it.f}.jpg`; a.download = saveName(it);
+  viewer.classList.add('on'); document.body.style.overflow = 'hidden';
+  history.pushState({v:1}, '');
+}
+function closeViewer(){ viewer.classList.remove('on'); document.body.style.overflow = ''; vimg.src = ''; }
+document.getElementById('vclose').onclick = () => history.back();
+window.addEventListener('popstate', () => { if (viewer.classList.contains('on')) closeViewer(); });
+
+// 주소 끝에 #07 처럼 번호를 붙이면 그 자료가 바로 크게 열립니다 (자료별 QR용)
+const target = ITEMS.find(i => i.f === location.hash.replace('#','').padStart(2,'0'));
+if (target) openViewer(target);
+</script>
+</body>
+</html>
