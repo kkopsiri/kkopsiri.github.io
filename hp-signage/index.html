@@ -35,6 +35,13 @@
   .tip b{color:var(--ink)}
   footer{text-align:center;font-size:13px;color:var(--sub);padding:0 16px 32px;line-height:1.6}
   footer a{color:var(--blue);font-weight:700;text-decoration:none}
+  /* 전체 저장 */
+  .allbar{margin:0 0 14px}
+  .allbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:var(--blue);border:2px solid var(--blue);border-radius:12px;padding:14px;font-size:16px;font-weight:800;font-family:inherit}
+  .allbtn:active{background:#eef2fb}
+  .allbtn.ready{background:var(--blue);color:#fff}
+  .allbtn:disabled{opacity:.6}
+  .allnote{margin:8px 2px 0;font-size:13px;color:var(--sub);text-align:center;line-height:1.5}
   /* 크게 보기 */
   .viewer{position:fixed;inset:0;background:rgba(10,14,24,.94);z-index:20;display:none;flex-direction:column}
   .viewer.on{display:flex}
@@ -57,12 +64,17 @@
 <nav class="tabs" id="tabs"></nav>
 
 <main>
+  <div class="allbar">
+    <button class="allbtn" id="allbtn" type="button">⬇ 전체 저장</button>
+    <p class="allnote" id="allnote"></p>
+  </div>
   <div class="grid" id="grid"></div>
 
   <div class="tip">
     <b>📱 저장이 안 되나요?</b><br>
     · <b>아이폰</b>: 사진을 눌러 크게 연 뒤, 사진을 <b>길게 누르고 ‘사진 앱에 저장’</b>을 선택하세요. (‘저장’ 버튼은 ‘파일’ 앱의 다운로드 폴더에 저장됩니다)<br>
     · <b>갤럭시</b>: ‘저장’ 버튼을 누르면 갤러리의 <b>Download</b> 앨범에 저장됩니다.<br>
+    · <b>전체 저장</b>: 아이폰은 ‘이미지 저장’을 누르면 사진 앱에 한 번에 저장됩니다. 갤럭시는 사진이 한 장씩 차례로 갤러리에 저장되며, 처음에 ‘여러 파일 다운로드’ 허용 창이 뜨면 <b>‘허용’</b>을 눌러 주세요.<br>
     · 카카오톡에서 열었다면 오른쪽 위 메뉴의 <b>‘다른 브라우저로 열기’</b>를 이용하면 더 잘 저장돼요.
   </div>
 </main>
@@ -135,6 +147,72 @@ function openViewer(it){
 function closeViewer(){ viewer.classList.remove('on'); document.body.style.overflow = ''; vimg.src = ''; }
 document.getElementById('vclose').onclick = () => history.back();
 window.addEventListener('popstate', () => { if (viewer.classList.contains('on')) closeViewer(); });
+
+
+// ───── 전체 저장 ─────
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const allbtn = document.getElementById('allbtn'), allnote = document.getElementById('allnote');
+let curCat = "전체", prepared = null;
+
+function visibleItems(){ return ITEMS.filter(i => curCat === "전체" || i.cat === curCat); }
+function resetAll(){
+  prepared = null; allbtn.disabled = false; allbtn.classList.remove('ready');
+  const n = visibleItems().length;
+  allbtn.textContent = curCat === "전체" ? `⬇ 전체 ${n}개 한 번에 저장` : `⬇ ‘${curCat}’ ${n}개 한 번에 저장`;
+  allnote.textContent = isIOS ? "사진 앱에 한 번에 저장돼요" : "갤러리에 사진으로 한 장씩 저장돼요";
+}
+tabs.addEventListener('click', e => {
+  if (e.target.classList.contains('tab')) { curCat = e.target.textContent; resetAll(); }
+});
+
+// 갤럭시·PC: 사진을 한 장씩 차례로 저장 (갤러리 Download 앨범)
+async function downloadEach(){
+  const list = visibleItems();
+  allbtn.disabled = true;
+  for (let k = 0; k < list.length; k++) {
+    const it = list[k];
+    allbtn.textContent = `저장 중… (${k+1}/${list.length})`;
+    try {
+      const b = await (await fetch(`files/${it.f}.jpg`)).blob();
+      const url = URL.createObjectURL(b);
+      const a = document.createElement('a'); a.href = url; a.download = saveName(it);
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch (e) {}
+    await new Promise(r => setTimeout(r, 800));
+  }
+  allbtn.disabled = false;
+  allbtn.textContent = `✅ ${list.length}장 저장 완료`;
+  allnote.textContent = "갤러리의 ‘Download’ 앨범에서 확인하세요";
+  setTimeout(resetAll, 6000);
+}
+
+allbtn.onclick = async () => {
+  // 아이폰이 아니거나 여러 장 공유가 안 되는 브라우저 → 한 장씩 차례로 저장
+  if (!isIOS || !navigator.canShare) { downloadEach(); return; }
+  // 아이폰: 1단계 사진 불러오기 → 2단계 공유창에서 '이미지 저장'
+  if (!prepared) {
+    const list = visibleItems();
+    allbtn.disabled = true;
+    try {
+      let done = 0;
+      const files = await Promise.all(list.map(async it => {
+        const r = await fetch(`files/${it.f}.jpg`); const b = await r.blob();
+        allbtn.textContent = `사진 불러오는 중… (${++done}/${list.length})`;
+        return new File([b], saveName(it), {type: 'image/jpeg'});
+      }));
+      if (!navigator.canShare({files})) throw new Error('share-unsupported');
+      prepared = files;
+      allbtn.disabled = false; allbtn.classList.add('ready');
+      allbtn.textContent = `✅ 준비 완료 — 눌러서 ${files.length}장 저장하기`;
+      allnote.textContent = "다음 화면에서 ‘이미지 저장’을 누르세요";
+    } catch (e) { resetAll(); downloadEach(); }
+    return;
+  }
+  try { await navigator.share({files: prepared}); resetAll(); }
+  catch (e) { if (e.name !== 'AbortError') { resetAll(); downloadEach(); } }
+};
+resetAll();
 
 // 주소 끝에 #07 처럼 번호를 붙이면 그 자료가 바로 크게 열립니다 (자료별 QR용)
 const target = ITEMS.find(i => i.f === location.hash.replace('#','').padStart(2,'0'));
