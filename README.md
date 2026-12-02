@@ -8,7 +8,7 @@ GitHub Pages로 공개되는 환자 안내 자료 페이지입니다. 이 폴더
 7_QR사이트/
 ├─ index.html        ← 첫 화면 (항목 목록)
 ├─ README.md         ← 이 안내문
-└─ hp-signage/         ← 항목 1: 건강 안내 자료실 (원본: 바탕화면\꾀꼬리)
+└─ hp-signage/         ← 항목 1: 사이니지(Signage) 자료 (원본: 바탕화면\꾀꼬리)
    ├─ index.html     ← 자료 목록 페이지
    ├─ files/         ← 다운로드용 원본 사진 (01.jpg ~ 11.jpg)
    └─ thumbs/        ← 목록용 작은 사진
